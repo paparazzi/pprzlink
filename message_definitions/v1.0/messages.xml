@@ -353,21 +353,6 @@
     </message>
 
 
-    <message name="CHIRP" id="45">
-      <field name="active"              type="uint8">Chirp is active</field>
-      <field name="percentage_done"     type="float">Percentage done</field>
-      <field name="current_frequency"   type="float">Current frequency</field>
-      <field name="axis"                type="uint8">Current chirp axis</field>
-      <field name="amplitude"           type="int16">Amplitude</field>
-      <field name="fstart"              type="float">Start frequency</field>
-      <field name="fstop"               type="float">Stop frequency</field>
-      <field name="noise_onaxis_ratio"  type="float">Noise ratio onaxis</field>
-      <field name="noise_offaxis"       type="float">Noise offaxis</field>
-      <field name="current_value"       type="int16">Current chirp value</field>
-      <field name="fade_in"             type="uint8" unit="bool">Fade in feature active</field>
-      <field name="exponential"         type="uint8" unit="bool">Exponential chirp active</field>
-    </message>
-
     <message name="EXTERNAL_POSE_DOWN" id="46">
       <description>
         Position, speed and orientation in local frame from a remote vision system
@@ -392,31 +377,11 @@
       <field name="alt" type="int32" unit="mm" alt_unit="m">Height above Mean Sea Level (geoid)</field>
     </message>
 
-    <message name="RLFILTER" id="48">
-      <description>Relative localization data for other tracked MAVs in terms of x y and z in the body axis</description>
-      <field name="trackedID"      type="int32"    unit=""/>
-      <field name="rangearray"     type="float" unit="dB"/>
-      <field name="x_tracked"  type="float"    unit="m/s"/>
-      <field name="y_tracked"  type="float"    unit="m/s"/>
-      <field name="vx_own"     type="float"    unit="m/s"/>
-      <field name="vy_own"     type="float"    unit="m/s"/>
-      <field name="vx_tracked" type="float"    unit="m/s"/>
-      <field name="vy_tracked" type="float"    unit="m/s"/>
-      <field name="z_pos"      type="float"    unit="m"/>
-    </message>
-
     <message name="WP_MOVED_ENU" id="49">
       <field name="wp_id" type="uint8"/>
       <field name="east"  type="int32" unit="2^8m" alt_unit="m" alt_unit_coef="0.0039063"/>
       <field name="north" type="int32" unit="2^8m" alt_unit="m" alt_unit_coef="0.0039063"/>
       <field name="up"    type="int32" unit="2^8m" alt_unit="m" alt_unit_coef="0.0039063"/>
-    </message>
-
-    <message name="WINDTURBINE_STATUS_" id="50">
-      <field name="ac_id" type="uint8"/>
-      <field name="tb_id" type="uint8"/>
-      <field name="sync_itow"  type="uint32" unit="ms"/>
-      <field name="cycle_time" type="uint32" unit="ms"/>
     </message>
 
     <message name="LINK_STATS" id="51">
@@ -463,20 +428,6 @@
       <field name="groundspeed_sp" type="float" unit="m/s"/>
     </message>
 
-    <message name="METEO_STICK" id="55">
-      <description>
-        Data from the MeteoSitck sensor board
-      </description>
-      <field name="lat"   type="int32"  unit="1e7deg" alt_unit="deg" alt_unit_coef="0.0000001"/>
-      <field name="lon"   type="int32"  unit="1e7deg" alt_unit="deg" alt_unit_coef="0.0000001"/>
-      <field name="hmsl"  type="int32"  unit="mm" alt_unit="m">Height above Mean Sea Level (geoid)</field>
-      <field name="itow"  type="uint32" unit="ms">GPS time of week</field>
-      <field name="pressure" type="float" unit="Pa">absolute static pressure</field>
-      <field name="temperature" type="float" unit="deg C">temperature</field>
-      <field name="humidity" type="float" unit="%">relative humidity</field>
-      <field name="airspeed" type="float" unit="m/s">calibrated airspeed</field>
-    </message>
-
 
     <!-- 57 is free -->
 
@@ -507,37 +458,6 @@
       <field name="elevator_sp"  type="int16" unit="pprz"/>
     </message>
 
-    <message name="CLOUD_SENSOR" id="61">
-      <description>
-        Geolocalized and timestamped data from the meteo cloud sensor module
-      </description>
-      <field name="lat"   type="int32"  unit="1e7deg" alt_unit="deg" alt_unit_coef="0.0000001"/>
-      <field name="lon"   type="int32"  unit="1e7deg" alt_unit="deg" alt_unit_coef="0.0000001"/>
-      <field name="hmsl"  type="int32"  unit="mm" alt_unit="m">Height above Mean Sea Level (geoid)</field>
-      <field name="itow"  type="uint32" unit="ms">GPS time of week</field>
-      <field name="coef"  type="float">Angstrom coefficient computed on board</field>
-      <field name="raw"   type="float[]">Raw values and extra measurements data</field>
-    </message>
-
-    <message name="TURB_PRESSURE_VOLTAGE" id="62">
-      <field name="ch_1_p" type="float"/>
-      <field name="ch_1_t" type="float"/>
-      <field name="ch_2_p" type="float"/>
-      <field name="ch_2_t" type="float"/>
-      <field name="ch_3_p" type="float"/>
-      <field name="ch_3_t" type="float"/>
-      <field name="ch_4_p" type="float"/>
-      <field name="ch_4_t" type="float"/>
-      <field name="ch_5_p" type="float"/>
-      <field name="ch_5_t" type="float"/>
-      <field name="ch_6_p" type="float"/>
-      <field name="ch_6_t" type="float"/>
-      <field name="ch_7_p" type="float"/>
-      <field name="ch_7_t" type="float"/>
-      <field name="gnd1"   type="float"/>
-      <field name="gnd2"   type="float"/>
-    </message>
-
     <message name="CAM_POINT" id="63">
       <field name="cam_point_distance_from_home" type="uint16" unit="m"/>
       <field name="cam_point_lat" type="float" unit="deg"/>
@@ -564,25 +484,10 @@
 
 
 
-    <message name="FLIGHT_BENCHMARK" id="67">
-      <field name="SE_As" type="float"></field>
-      <field name="SE_Alt" type="float"></field>
-      <field name="SE_Pos" type="float"></field>
-      <field name="Err_As" type="float"></field>
-      <field name="Err_Alt" type="float"></field>
-      <field name="Err_Pos" type="float"></field>
-    </message>
-
 
     <message name="AOA" id="69">
       <field name="raw" type="uint32"/>
       <field name="angle" type="float" unit="rad" alt_unit="deg"/>
-    </message>
-
-    <message name="XTEND_RSSI" id="70">
-      <field name="datalink_time" type="uint16" unit="s"/>
-      <field name="rssi_fade_margin" type="uint8" unit="dB"/>
-      <field name="duty" type="uint8" unit="%"/>
     </message>
 
     <message name="GVF" id="71">
@@ -650,21 +555,6 @@
       <field name="az" type="int32" alt_unit="m/s2" alt_unit_coef="0.0009766"/>
     </message>
 
-    <message name="SWARM_FISH" id="77">
-      <description>
-        State of the swarm fish navigation
-      </description>
-      <field name="heading" type ="float" unit="rad">Current Heading</field>
-      <field name="step_size" type ="float" unit="m">Current step size</field>
-      <field name="rw" type="float" unit="m">Distance to wall</field>
-      <field name="fw" type="float">Wall interaction coef</field>
-      <field name="theta_w" type ="float" unit="rad">Angle to wall</field>
-      <field name="f_fluct" type="float">Fluctation effect</field>
-      <field name="f_wall" type="float">Wall effect</field>
-      <field name="f_ali" type="float">Alignement effect</field>
-      <field name="f_att" type="float">Attraction effect</field>
-    </message>
-
     <!--message for Invariant filter with position-->
     <message name="INV_FILTER" id="78">
       <field name="quat" type="float"/>
@@ -689,19 +579,6 @@
     <message name="MISSION_STATUS" id="79">
       <field name="remaining_time" type="float"/>
       <field name="index_list" type="uint8[]"/>
-    </message>
-
-    <message name="JEVOIS" id="80">
-      <description>
-        Debug message for the JeVois smart camera
-        corresponding to the standardized messages
-      </description>
-      <field name="type" type="uint8">Standardized message type JEVOIS_MSG_[T1|N1|D1|T2|N2|D2|F2|T3|N3|D3|F3]</field>
-      <field name="id" type="char[]">Text string describing the reported object</field>
-      <field name="nb" type="uint8">Number of elements in the coordinates array</field>
-      <field name="coord" type="int16[]">List of coordinates corresponding to 1D, 2D or 3D messages</field>
-      <field name="dim" type="uint16[3]">1, 2 or 3D dimension</field>
-      <field name="quat" type="float[4]">Quaternion that relates the object's frame to the camera's frame, if appropriate</field>
     </message>
 
     <message name="GENERIC_COM" id="81">
@@ -731,13 +608,6 @@
       <field name="ac_id" type="uint8"/>
       <field name="leader_id" type="uint8"/>
       <field name="status" type="uint8"/>
-    </message>
-
-    <message name="MLX_STATUS" id="85">
-      <field name="itemp_case" type="uint16"/>
-      <field name="temp_case"  type="float" unit="deg_celsius" format="%.2f"/>
-      <field name="itemp_obj"  type="uint16"/>
-      <field name="temp_obj"   type="float" unit="deg_celsius" format="%.2f"/>
     </message>
 
     <message name="TMP_STATUS" id="86">
@@ -772,13 +642,6 @@
       <field name="extra" type="float">In case the default message does not suit you</field>
     </message>
 
-    <message name="DPICCO_STATUS" id="91">
-      <field name="humid" type="uint16"/>
-      <field name="temp" type="uint16"/>
-      <field name="fhumid" type="float" unit="rel_hum" format="%.2f"/>
-      <field name="ftemp" type="float" unit="deg_celsius" format="%.2f"/>
-    </message>
-
     <message name="LOGGER_STATUS" id="92">
       <description>
         Logger status and error id (dependent of the logging system)
@@ -805,43 +668,6 @@
       <field name="nav_block"   type="uint8">Current navigation block</field>
       <field name="gps_mode"    type="uint8">GPS fix flag</field>
       <field name="flight_time" type="uint16">Flight time</field>
-    </message>
-
-    <message name="TARGET_POS_INFO" id="95">
-      <description>
-        Global position, speed and ID of a target for functions like 'Follow Me'
-      </description>
-      <field name="lat" type="int32" unit="1e7deg" alt_unit="deg" alt_unit_coef="0.0000001"/>
-      <field name="lon" type="int32" unit="1e7deg" alt_unit="deg" alt_unit_coef="0.0000001"/>
-      <field name="alt" type="int32" unit="mm" alt_unit="m">Height above Mean Sea Level (geoid)</field>
-      <field name="speed" type="float" unit="m/s">Ground speed</field>
-      <field name="climb" type="float" unit="m/s">Climb speed</field>
-      <field name="course" type="float" unit="deg" format="%.1f"/>
-      <field name="heading" type="float" unit="deg" format="%.1f"/>
-      <field name="off_heading" type="float" unit="deg">Offset heading</field>
-      <field name="off_distance" type="float" unit="m">Offset distance</field>
-      <field name="off_height" type="float" unit="m">Offset height</field>
-    </message>
-
-    <message name="HIH_STATUS" id="96">
-      <field name="humid" type="uint16"/>
-      <field name="fhumid" type="float" unit="rel_hum" format="%.2f"/>
-      <field name="ftemp" type="float" unit="deg_celsius" format="%.2f"/>
-    </message>
-
-    <message name="TEMT_STATUS" id="97">
-      <field name="light"  type="uint16"/>
-      <field name="f_light" type="float" unit="percent" format="%.2f"/>
-    </message>
-
-    <message name="GP2Y_STATUS" id="98">
-      <field name="idensity"  type="uint16"/>
-      <field name="density"   type="float" unit="mg/m3" format="%.2f"/>
-    </message>
-
-    <message name="SHT_I2C_SERIAL" id="99">
-      <field name="serial0" type="uint32"/>
-      <field name="serial1" type="uint32"/>
     </message>
 
     <message name="PPM" id="100">
@@ -876,23 +702,6 @@
     </message>
 
   <!-- Not used yet? -->
-    <message name="THROTTLE_CURVE" id="107">
-      <field name="curve" type="uint8"/>
-      <field name="throttle" type="uint16"/>
-      <field name="collective" type="int16"/>
-      <field name="rpm_sp" type="uint16"/>
-      <field name="rpm_meas" type="uint16"/>
-      <field name="rpm_err_sum" type="float"/>
-    </message>
-
-    <message name="PIKSI_HEARTBEAT" id="108">
-      <field name="heartbeat" type="uint32"/>
-    </message>
-
-    <message name="MULTIGAZE_METERS" id="109">
-      <field name="multigaze_meters" type="float[]"/>
-    </message>
-
     <message name="DC_SHOT" id="110">
       <field name="photo_nr" type="int16"/>
       <field name="lat" type="int32" unit="1e7deg" alt_unit="deg" alt_unit_coef="0.0000001">Gedetic latitude</field>
@@ -919,11 +728,6 @@
       <field name="values" type="int16[]" unit="none"/>
     </message>
 
-    <message name="MLX_SERIAL" id="113">
-      <field name="serial0" type="uint32"/>
-      <field name="serial1" type="uint32"/>
-    </message>
-
     <message name="PAYLOAD" id="114">
       <field name="values" type="uint8[]" unit="none"/>
     </message>
@@ -935,42 +739,6 @@
       <field name="temp"   type="float" unit="deg_celsius" format="%.2f"/>
     </message>
 
-
-    <message name="ATMOSPHERE_CHARGE" id="118">
-      <field name="t0" type="uint16"/>
-      <field name="t1" type="uint16"/>
-      <field name="t2" type="uint16"/>
-      <field name="t3" type="uint16"/>
-      <field name="t4" type="uint16"/>
-      <field name="t5" type="uint16"/>
-      <field name="t6" type="uint16"/>
-      <field name="t7" type="uint16"/>
-      <field name="t8" type="uint16"/>
-      <field name="t9" type="uint16"/>
-    </message>
-
-    <message name="SOLAR_RADIATION" id="119">
-      <field name="up_t0" type="uint16"/>
-      <field name="dn_t0" type="uint16"/>
-      <field name="up_t1" type="uint16"/>
-      <field name="dn_t1" type="uint16"/>
-      <field name="up_t2" type="uint16"/>
-      <field name="dn_t2" type="uint16"/>
-      <field name="up_t3" type="uint16"/>
-      <field name="dn_t3" type="uint16"/>
-      <field name="up_t4" type="uint16"/>
-      <field name="dn_t4" type="uint16"/>
-      <field name="up_t5" type="uint16"/>
-      <field name="dn_t5" type="uint16"/>
-      <field name="up_t6" type="uint16"/>
-      <field name="dn_t6" type="uint16"/>
-      <field name="up_t7" type="uint16"/>
-      <field name="dn_t7" type="uint16"/>
-      <field name="up_t8" type="uint16"/>
-      <field name="dn_t8" type="uint16"/>
-      <field name="up_t9" type="uint16"/>
-      <field name="dn_t9" type="uint16"/>
-    </message>
 
     <message name="TCAS_TA" id="120">
       <field name="ac_id" type="uint8"/>
@@ -990,46 +758,12 @@
       <field name="tau" type="float"/>
     </message>
 
-    <message name="POTENTIAL" id="124">
-      <field name="east" type="float"/>
-      <field name="north" type="float"/>
-      <field name="alt" type="float"/>
-      <field name="speed" type="float"/>
-      <field name="climb" type="float"/>
-    </message>
-
     <message name="COPILOT_STATUS" id="125">
       <field name="timestamp" type="float" unit="s">Mission computer seconds since startup</field>
       <field name="used_memory" type="uint8" unit="%">Percentage of used memory (RAM) of the mission computer rounded up to whole percent</field>
       <field name="used_disk" type="uint8" unit="%">Percentage of used disk of the mission computer rounded up to whole percent</field>
       <field name="status" type="uint8" values="UNKNOWN|INIT|LOGGING|FAULT">Mission computer status</field>
       <field name="error_code" type="uint8" values="NONE|IO_ERROR">Error codes of the mission computer</field>
-    </message>
-
-    <message name="TEMP_TCOUPLE" id="126">
-      <field name="fval0" type="float"/>
-      <field name="fval1" type="float"/>
-      <field name="fval2" type="float"/>
-      <field name="fval3" type="float"/>
-      <field name="fref0" type="float"/>
-      <field name="fref1" type="float"/>
-      <field name="fref2" type="float"/>
-      <field name="fref3" type="float"/>
-      <field name="val0"  type="uint16"/>
-      <field name="val1"  type="uint16"/>
-      <field name="val2"  type="uint16"/>
-      <field name="val3"  type="uint16"/>
-      <field name="ref0"  type="uint16"/>
-      <field name="ref1"  type="uint16"/>
-      <field name="ref2"  type="uint16"/>
-      <field name="ref3"  type="uint16"/>
-    </message>
-
-    <message name="SHT_I2C_STATUS" id="127">
-      <field name="ihumid" type="uint16"/>
-      <field name="itemp"  type="uint16"/>
-      <field name="humid"  type="float" unit="rel_hum" format="%.2f"/>
-      <field name="temp"   type="float" unit="deg_celsius" format="%.2f"/>
     </message>
 
     <message name="CAMERA_SNAPSHOT" id="128">
@@ -1133,16 +867,6 @@
       <field name="diffPress" type="float" unit="Pa"/>
       <field name="temperature" type="float" unit="deg_celcius"/>
       <field name="airspeed" type="float" unit="m/s"/>
-    </message>
-
-    <message name="APPROACH_MOVING_TARGET" id="139">
-      <field name="ref_pos_x" type="float" unit="m"/>
-      <field name="ref_pos_y" type="float" unit="m"/>
-      <field name="ref_pos_z" type="float" unit="m"/>
-      <field name="ref_vel_x" type="float" unit="m/s"/>
-      <field name="ref_vel_y" type="float" unit="m/s"/>
-      <field name="ref_vel_z" type="float" unit="m/s"/>
-      <field name="distance" type="float" unit="m"/>
     </message>
 
     <message name="STAB_ATTITUDE_INT" id="140">
@@ -1310,19 +1034,6 @@
       <field name="ins_zdd"   type="int32" alt_unit="m/s2" alt_unit_coef="0.0009766"/>
     </message>
 
-    <message name="PCAP01_STATUS" id="152">
-      <field name="ihumid" type="uint32"/>
-      <field name="itemp"  type="uint32"/>
-      <field name="humid"  type="float" unit="rel_hum" format="%.2f"/>
-      <field name="temp"   type="float" unit="deg_celsius" format="%.2f"/>
-    </message>
-
-    <message name="GEIGER_COUNTER" id="153">
-      <field name="tube1"   type="uint32" unit="events"/>
-      <field name="tube2"   type="uint32" unit="events"/>
-      <field name="vsupply" type="uint16" unit="volts"/>
-    </message>
-
     <message name="INS_REF" id="154">
       <field name="ecef_x0" type="int32" alt_unit="m"    alt_unit_coef="0.01"/>
       <field name="ecef_y0" type="int32" alt_unit="m"    alt_unit_coef="0.01"/>
@@ -1375,27 +1086,6 @@
       <field name="body_qy" type="int32" alt_unit=""  alt_unit_coef="0.0000305"/>
       <field name="body_qz" type="int32" alt_unit=""  alt_unit_coef="0.0000305"/>
       <field name="comp_id" type="uint8" values="NONE|GENERIC|IR|ICQ|ICE|FC|DCM|FINV|MLKF|GX3|CHIMU|VN"/>
-    </message>
-
-    <message name="INS_FLOW_INFO" id="158">
-      <field name="vy"  type="float" unit="m/s"/>
-      <field name="phi"  type="float" unit="deg"/>
-      <field name="p"  type="float" unit="deg/s"/>
-      <field name="vx"  type="float" unit="m/s"/>
-      <field name="theta"  type="float" unit="deg"/>
-      <field name="q"  type="float" unit="deg/s"/>
-      <field name="z"  type="float" unit="m"/>
-      <field name="vz"  type="float" unit="m/s"/>
-      <field name="vy_GT"  type="float" unit="m/s"/>
-      <field name="phi_GT"  type="float" unit="deg"/>
-      <field name="p_GT"  type="float" unit="deg/s"/>
-      <field name="vx_GT"  type="float" unit="m/s"/>
-      <field name="theta_GT"  type="float" unit="deg"/>
-      <field name="q_GT"  type="float" unit="deg/s"/>
-      <field name="z_GT"  type="float" unit="m"/>
-      <field name="vz_GT"  type="float" unit="m/s"/>
-      <field name="thrust_bias"  type="float" unit="N"/>
-      <field name="use_filter"  type="int32" unit="-"/>
     </message>
 
     <message name="ROTORCRAFT_NAV_STATUS" id="159">
@@ -1602,26 +1292,6 @@
       <field name="max_airspeed"    type="float" unit="m/s">Maximum airspeed bound for NAV</field>
     </message>
 
-    <message name="GVF_IK" id="182">
-      <description>
-      Information about the trajectory followed by the Inverse Kinematics Guidance 
-      Vector Field (IK-GVF) algorithm and its control-related variables.
-      </description>
-      <field name="error" type="float"> GVF-IK error (phi - gamma(t)) </field>
-      <field name="gamma" type="float"> Value of gamma(t)</field>
-      <field name="gamma_dot" type="float"> Time variation of gamma(t) </field>
-      <field name="gamma_A" type="float"> Amplitude of gamma(t) </field>
-      <field name="gamma_omega" type="float"> Angular speed of gamma(t) </field>
-    </message>
-
-    <message name="DOUBLET" id="183">
-      <field name="active"              type="uint8">Doublet is active</field>
-      <field name="axis"                type="uint8">Current doublet axis</field>
-      <field name="amplitude"           type="int16">Amplitude</field>
-      <field name="current_value"       type="int16">Current doublet value</field>
-      <field name="doublet_mode_3211"   type="uint8">Mode 3211 enabled</field>
-    </message>
-
     <message name="GUIDANCE" id="184">
       <field name="pos_N_ref"     type="float"    unit="m"/>
       <field name="pos_E_ref"     type="float"    unit="m"/>
@@ -1753,25 +1423,6 @@
       <field name="G1_z" type="float[]" unit="none"></field>
     </message>
 
-    <message name="AHRS_LKF" id="193">
-      <field name="phi"   type="float" unit="rad"   alt_unit="deg"   alt_unit_coef="57.29578" />
-      <field name="theta" type="float" unit="rad"   alt_unit="deg"   alt_unit_coef="57.29578" />
-      <field name="psi"   type="float" unit="rad"   alt_unit="deg"   alt_unit_coef="57.29578" />
-      <field name="qi"    type="float" />
-      <field name="qx"    type="float" />
-      <field name="qy"    type="float" />
-      <field name="qz"    type="float" />
-      <field name="p"     type="float" unit="rad/s" alt_unit="deg/s" alt_unit_coef="57.29578" />
-      <field name="q"     type="float" unit="rad/s" alt_unit="deg/s" alt_unit_coef="57.29578" />
-      <field name="r"     type="float" unit="rad/s" alt_unit="deg/s" alt_unit_coef="57.29578" />
-      <field name="ax"    type="float" />
-      <field name="ay"    type="float" />
-      <field name="az"    type="float" />
-      <field name="mx"    type="float" />
-      <field name="my"    type="float" />
-      <field name="mz"    type="float" />
-    </message>
-
     <message name="NB_CTRL" id="194">
       <description>One loop nB controller: thrust direction reference (inertial and body frame) and its derivatives</description>
       <field name="nI_des"  type="float[]">Desired thrust direction in inertial frame (from sticks or guidance)</field>
@@ -1815,30 +1466,6 @@
       <field name="type" type="uint8" values="IMU|UPDATE|MAG|BARO|GNSS|GNSS_YAW|AIRSPEED|RANGE|FLOW|EV|FLAGS|ORIGIN|PARAMS|CONFIG|OUTPUT">Kind of sample</field>
       <field name="ints" type="int32[]">Integer values, depending on the type</field>
       <field name="values" type="float[]">Float values, depending on the type</field>
-    </message>
-
-    <message name="AIRSPEED_WIND_ESTIMATOR_EKF" id="196">
-      <field name="u_est"     type="float" unit="m/s"/>
-      <field name="v_est"     type="float" unit="m/s"/>
-      <field name="w_est"     type="float" unit="m/s"/>
-      <field name="mu_N"      type="float" unit="m/s"/>
-      <field name="mu_E"      type="float" unit="m/s"/>
-      <field name="mu_D"      type="float" unit="m/s"/>
-      <field name="offset_x"  type="float" unit="-"/>
-      <field name="offset_y"  type="float" unit="-"/>
-      <field name="offset_z"  type="float" unit="-"/>
-      <field name="healthy"   type="uint8" unit="bool"/>
-      <field name="crashes_n"  type="uint16" unit="-"/>
-      <field name="innov_V_gnd_x"  type="float" unit="-"/>
-      <field name="innov_V_gnd_y"  type="float" unit="-"/>
-      <field name="innov_V_gnd_z"  type="float" unit="-"/>
-      <field name="innov_acc_x"  type="float" unit="-"/>
-      <field name="innov_acc_y"  type="float" unit="-"/>
-      <field name="innov_acc_z"  type="float" unit="-"/>
-      <field name="innov_V_pitot"  type="float" unit="-"/>
-      <field name="debug_1"  type="float" unit="-"/>
-      <field name="debug_2"  type="float" unit="-"/>
-      <field name="debug_3"  type="float" unit="-"/>
     </message>
 
     <message name="NPS_SENSORS_SCALED" id="197">
@@ -1941,15 +1568,6 @@
       <field name="bus_number" type="uint8"/>
     </message>
 
-    <message name="WINDTUNNEL_MEAS" id="211">
-      <field name="aoa" type="float" unit="deg">Angle of attack</field>
-      <field name="airspeed" type="float" unit="m/s">Airspeed measured</field>
-      <field name="voltage" type="float" unit="V">Voltage measured</field>
-      <field name="current" type="float" unit="A">Current measured</field>
-      <field name="power" type="float" unit="W">Calculated power (Voltage * Current)</field>
-      <field name="commands" type="int32[]">Commands send to actuators</field>
-    </message>
-
     <message name="DRAW" id="212">
       <description>
         The DRAW message is sent to the ground server to be resent as a SHAPE message.
@@ -1982,27 +1600,6 @@
       <field name="est_z"     type="int32" alt_unit="m"    alt_unit_coef="0.0039063"/>
       <field name="ref_z"     type="int32" alt_unit="m"    alt_unit_coef="0.0039063"/>
       <field name="ref_zd"    type="int32" alt_unit="m/s"  alt_unit_coef="0.0000019"/>
-    </message>
-
-    <message name="MF_DAQ_STATE" id="214">
-      <field name="flight_time" type="uint16" unit="s"/>
-      <field name="p"           type="float"/>
-      <field name="q"           type="float"/>
-      <field name="r"           type="float"/>
-      <field name="phi"         type="float"/>
-      <field name="theta"       type="float"/>
-      <field name="psi"         type="float"/>
-      <field name="ax"          type="float"/>
-      <field name="ay"          type="float"/>
-      <field name="az"          type="float"/>
-      <field name="ve"          type="float"/>
-      <field name="vn"          type="float"/>
-      <field name="vu"          type="float"/>
-      <field name="lat"         type="float"/>
-      <field name="lon"         type="float"/>
-      <field name="alt"         type="float"/>
-      <field name="we"          type="float"/>
-      <field name="wn"          type="float"/>
     </message>
 
     <message name="INFO_MSG" id="215">
@@ -2095,12 +1692,6 @@
       <field name="front_divergence" type="float"> divergence from front cam </field>
     </message>
 
-    <message name="MODULE_SPECIFIC" id="225">
-      <field name="module_id" type="uint16">Unique module ID defined in Paparazzi</field>
-      <field name="reserved" type="uint16">Reserved for future use</field>
-      <field name="data" type="uint8[]">Raw data, module-specific</field>
-    </message>
-
     <message name="PERIODIC_TELEMETRY_ERR" id="226">
       <field name="process" type="uint8"/>
       <field name="mode" type="uint8"/>
@@ -2122,14 +1713,6 @@
       <field name="surface_roughness"    type="float" unit="1/s"/>
       <field name="divergence"    type="float" unit="1/s"/>
       <field name="camera_id"   type="uint8"/>
-    </message>
-
-    <message name="STEREO_IMG" id="229">
-      <field name="type"       type="uint8" values="DIST_MATRIX|HISTOGRAM|DISPARITY_MAP|RAW"/>
-      <field name="width"      type="uint8"/>
-      <field name="height"     type="uint8"/>
-      <field name="package_nb" type="uint8"/>
-      <field name="image_data" type="uint8[]"/>
     </message>
 
     <message name="ROVER_STATUS" id="230">
@@ -2312,19 +1895,6 @@
       <field name="bal2_trans_stat"  type="uint8" values="Pending|Running|Success|Failed|Done">Cell bank 2 monitor i2c transaction status</field>
       <field name="bal2_cells" type="uint16[]" unit="mV">Cell bank 2 voltage</field>
       <field name="safety_plug"   type="uint16" values="mV">Safety plug voltage</field>
-    </message>
-
-    <message name="GROUND_DETECT" id="250">
-      <description>
-        Ground detection status.
-      </description>
-      <field name="ground_detected" type="uint8" values="FALSE|TRUE">Bool whether ground is detected or not</field>
-      <field name="speed_down" type="float" unit="m/s">Vertical speed in NED frame</field>
-      <field name="spec_thrust_down" type="float" unit="N">Specific thrust down</field>
-      <field name="accel_filt_down" type="float" unit="m/s^2">Filtered vertical acceleration</field>
-      <field name="agl_dist_filt" type="float" unit="m">Filtered AGL distance</field>
-      <field name="force_sensor" type="int32[]">Measurement of a force sensor</field>
-      <field name="triggers" type="uint16">Bitmask containing status information on the different ground detect triggers</field>
     </message>
 
     <message name="GPS_RELPOS" id="251">
@@ -2965,13 +2535,6 @@
       <field name="msg" type="char[]"/>
     </message>
 
-    <message name="MODULE_SPECIFIC_UP" id="161" link="forwarded">
-      <field name="ac_id" type="uint8"/>
-      <field name="module_id" type="uint16">Unique module ID defined in Paparazzi</field>
-      <field name="reserved" type="uint16">Reserved for future use</field>
-      <field name="data" type="uint8[]">Raw data, module-specific</field>
-    </message>
-    
   </msg_class>
 
   <msg_class name="ground" id="3">
