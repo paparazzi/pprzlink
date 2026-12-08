@@ -93,7 +93,8 @@ class PprzMessageField(object):
         """
         Check if this field's values are enum-based
         """
-        return isinstance(self.values,IntEnum)
+        # `values` is the enum class itself, not one of its members
+        return isinstance(self.values,type) and issubclass(self.values,Enum)
     
     @property
     def val_enum(self) -> str:
@@ -101,10 +102,14 @@ class PprzMessageField(object):
         Access and modify `self.val` through the names in the enum `self.values`
         
         Fails is no enum is set for `self.values`
-        (i.e. it is not an instance of `IntEnum`)
+        (i.e. it is not an `IntEnum` class).
+        A value that is not in the enum gives the value itself.
         """
         assert self.is_enum
-        return self.values(self.val).name
+        try:
+            return self.values(self.val).name
+        except (ValueError, TypeError):
+            return str(self.val)
     
     @val_enum.setter
     def val_enum(self,enum_attr:str) -> None:
@@ -179,55 +184,53 @@ class PprzMessageField(object):
                 return list
             
     def parse(self,strval:typing.Any) -> None:
-        if self.is_enum:
+        if self.is_enum and not(self.array_type) and not(isinstance(strval,int)) \
+                and not(str(strval).lstrip('-').isdigit()):
+            # a name of the enum (a number is kept as a number below, also when it is not in the enum)
             try:
-                intval = int(strval)
-                assert intval in [v.value for v in self.values]
-                self.val = intval
-            except (AssertionError,ValueError):
-                try:
-                    self.val_enum = strval
-                except KeyError:
-                    print(f"Warning: In field {self.name}, could not find {strval} in the enum:\n{[v for v in self.values]}\nFalling back to setting the value directly...",
-                        file=sys.stderr)
-                    self.val = strval
-        else:
-            try:
-                        
-                if self.python_simple_type == list:
-                    if not(isinstance(strval,list)):
-                        # If not a list, suppose it is a string with elements separated by commas
-                        # (an empty array is a lone ',')
-                        self.val = [x for x in strval.split(',') if x != '']
-                    else:
-                        self.val = strval                    
+                self.val_enum = strval
+                return
+            except KeyError:
+                print(f"Warning: In field {self.name}, could not find {strval} in the enum: {[v.name for v in self.values]}",
+                    file=sys.stderr)
+                self.val = strval
+                return
+        try:
                     
-                elif self.python_simple_type == str and (self.format == "csv" or self.format == ";sv"):
-                    # Special treatment of CSV encoded strings: store them as list of strings instead of string
-                    if self.format[0] == ';':
-                        sep = ';'
-                    else:
-                        sep = ','
-                    
-                    if isinstance(strval,list):
-                        self.val = strval
-                    else:
-                        # Remove one trailing separator, if it exists
-                        if strval[-1] == sep:
-                            strval = strval[:-1]
-                            
-                        # Parse using the Python CSV module
-                        self.val = next(csv.reader([strval],delimiter=sep))
+            if self.python_simple_type == list:
+                if not(isinstance(strval,list)):
+                    # If not a list, suppose it is a string with elements separated by commas
+                    # (an empty array is a lone ',')
+                    self.val = [x for x in strval.split(',') if x != '']
                 else:
-                    self.val = self.python_simple_type(strval)
+                    self.val = strval                    
                 
-                if self.array_type and self.python_simple_type != str:
-                    for i,v in enumerate(self.val):
-                        self.val[i] = self.__basetype(v)
+            elif self.python_simple_type == str and (self.format == "csv" or self.format == ";sv"):
+                # Special treatment of CSV encoded strings: store them as list of strings instead of string
+                if self.format[0] == ';':
+                    sep = ';'
+                else:
+                    sep = ','
+                
+                if isinstance(strval,list):
+                    self.val = strval
+                else:
+                    # Remove one trailing separator, if it exists
+                    if strval[-1] == sep:
+                        strval = strval[:-1]
                         
-            except (TypeError,ValueError) as e:
-                print(f"{self.name} : Tried to parse {strval} ({type(strval)}) using type {self.python_typestring}")
-                raise e
+                    # Parse using the Python CSV module
+                    self.val = next(csv.reader([strval],delimiter=sep))
+            else:
+                self.val = self.python_simple_type(strval)
+            
+            if self.array_type and self.python_simple_type != str:
+                for i,v in enumerate(self.val):
+                    self.val[i] = self.__basetype(v)
+                    
+        except (TypeError,ValueError) as e:
+            print(f"{self.name} : Tried to parse {strval} ({type(strval)}) using type {self.python_typestring}")
+            raise e
                     
     
 class PprzMessage(object):
@@ -291,7 +294,7 @@ class PprzMessage(object):
                         new_names.append(s+f"_{valcount[s]}")
                     
                 
-                fieldvalues_enum = Enum(f"{n}_ValuesEnum",new_names,start=0)
+                fieldvalues_enum = IntEnum(f"{n}_ValuesEnum",new_names,start=0)
                 
             else:
                 fieldvalues_enum = None
