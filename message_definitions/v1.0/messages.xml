@@ -978,15 +978,19 @@
     </message>
 
     <message name="ROTORCRAFT_FP" id="147">
+      <description>
+        Rotorcraft flight parameters: position and speed in ENU, attitude as ZYX Euler angles of the body in NED.
+        Older Paparazzi firmwares sent ZXY Euler angles when guidance_indi_hybrid was loaded.
+      </description>
       <field name="east"     type="int32" alt_unit="m" alt_unit_coef="0.0039063"/>
       <field name="north"    type="int32" alt_unit="m" alt_unit_coef="0.0039063"/>
       <field name="up"       type="int32" alt_unit="m" alt_unit_coef="0.0039063"/>
       <field name="veast"    type="int32" alt_unit="m/s" alt_unit_coef="0.0000019"/>
       <field name="vnorth"   type="int32" alt_unit="m/s" alt_unit_coef="0.0000019"/>
       <field name="vup"      type="int32" alt_unit="m/s" alt_unit_coef="0.0000019"/>
-      <field name="phi"      type="int32" alt_unit="deg" alt_unit_coef="0.0139882"/>
-      <field name="theta"    type="int32" alt_unit="deg" alt_unit_coef="0.0139882"/>
-      <field name="psi"      type="int32" alt_unit="deg" alt_unit_coef="0.0139882"/>
+      <field name="phi"      type="int32" alt_unit="deg" alt_unit_coef="0.0139882">roll, ZYX Euler angle</field>
+      <field name="theta"    type="int32" alt_unit="deg" alt_unit_coef="0.0139882">pitch, ZYX Euler angle</field>
+      <field name="psi"      type="int32" alt_unit="deg" alt_unit_coef="0.0139882">yaw, ZYX Euler angle</field>
       <field name="carrot_east"   type="int32" alt_unit="m" alt_unit_coef="0.0039063"/>
       <field name="carrot_north"  type="int32" alt_unit="m" alt_unit_coef="0.0039063"/>
       <field name="carrot_up"     type="int32" alt_unit="m" alt_unit_coef="0.0039063"/>
