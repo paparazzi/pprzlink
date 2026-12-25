@@ -2588,7 +2588,6 @@
       <field name="settings" type="string" unit="url"/>
       <field name="default_gui_color" type="string"/>
       <field name="ac_name" type="string"/>
-      <field name="attitude_euler_order" type="string">ZXY for the A/C whose attitude is shown in ZXY Euler angles (vehicles that pitch 90 deg, e.g. tailsitters), else ZYX</field>
     </message>
 
     <message name="FLIGHT_PARAM" id="11">
