@@ -496,6 +496,9 @@ class PprzMessage(object):
             elif '[' in f.typestr:
                 # an empty array is a lone ',' so that it stays one field
                 fields.append(','.join([str(x) for x in f.val]) or ',')
+            elif isinstance(f.val, IntEnum):
+                # Before Python 3.11, str(IntEnum) includes the enum name.
+                fields.append(str(f.val.value))
             else:
                 fields.append(str(f.val))
         ivy_str = sep.join(fields)
